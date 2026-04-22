@@ -38,6 +38,12 @@ export interface COBEOptions {
   arcWidth?: number
   arcHeight?: number
   markerElevation?: number
+
+  // Arc animation (dash pattern)
+  arcTime?: number
+  arcDashLength?: number
+  arcDashGap?: number
+  arcDashSpeed?: number
 }
 
 export interface Globe {

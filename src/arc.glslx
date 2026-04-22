@@ -7,6 +7,7 @@ varying vec3 vArcColor;
 varying float vHasColor;
 varying float vDepth;
 varying float vRadialDist;
+varying float vProgress;
 
 // Vertex shader
 export void vertex();
@@ -93,17 +94,41 @@ void vertex() {
   vHasColor = aHasColor;
   vDepth = rotatedPoint.z;
   vRadialDist = length(rotatedPoint.xy);
+  vProgress = t;
 }
 
 // Fragment shader
 export void fragment();
 
 uniform vec3 arcColor;
+uniform float arcTime;
+uniform float arcDashLength;
+uniform float arcDashGap;
+uniform float arcDashSpeed;
 
 void fragment() {
   // Discard fragments behind the globe AND within the sphere's projected area
   if (vDepth < 0.0 && vRadialDist < GLOBE_R) discard;
 
   vec3 col = vHasColor > 0.5 ? vArcColor : arcColor;
-  gl_FragColor = vec4(col, 1.0);
+  float alpha = 1.0;
+
+  // Dash pattern animation
+  if (arcDashLength > 0.0) {
+    float pattern = arcDashLength + arcDashGap;
+    float progress = vProgress + arcTime * arcDashSpeed;
+    float dashPos = mod(progress * 10.0, pattern);
+
+    // Smooth dash edges for better visual
+    if (dashPos > arcDashLength) {
+      // In gap area
+      alpha = 0.0;
+    } else {
+      // Smooth fade at dash edges
+      float edgeFade = min(dashPos * 10.0, 1.0) * min((arcDashLength - dashPos) * 10.0, 1.0);
+      alpha = edgeFade;
+    }
+  }
+
+  gl_FragColor = vec4(col, alpha);
 }

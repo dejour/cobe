@@ -26,6 +26,8 @@ import {
   weatherMarkers,
   cdnMarkers,
   cdnArcs,
+  flowMarkers,
+  flowArcs,
 } from './showcases-data'
 
 const installCommands = {
@@ -405,6 +407,7 @@ function Showcases() {
       satellites: satelliteMarkers,
       weather: weatherMarkers,
       cdn: cdnMarkers,
+      flow: flowMarkers,
     }
 
     // Pre-build arc arrays (static)
@@ -419,6 +422,11 @@ function Showcases() {
       id: a.id,
     }))
     const cdnArcsData = cdnArcs.map((a) => ({
+      from: a.from,
+      to: a.to,
+      id: a.id,
+    }))
+    const flowArcsData = flowArcs.map((a) => ({
       from: a.from,
       to: a.to,
       id: a.id,
@@ -458,6 +466,7 @@ function Showcases() {
       if (s === 'default') return defaultArcs
       if (s === 'flights') return flightArcsData
       if (s === 'cdn') return cdnArcsData
+      if (s === 'flow') return flowArcsData
       return emptyArcs
     }
 
@@ -487,11 +496,13 @@ function Showcases() {
       opacity: 0.7,
     })
 
+    let arcTime = 0
     let animationId: number
     function animate() {
       const s = springRef.current
       if (!isPausedRef.current) {
         phi += 0.003 * speedRef.current
+        arcTime += 0.016
         // Apply momentum with decay
         if (
           Math.abs(velocity.current.phi) > 0.0001 ||
@@ -511,6 +522,7 @@ function Showcases() {
           thetaOffsetRef.current += (thetaMax - thetaOffsetRef.current) * 0.1
         }
       }
+      const isFlow = showcaseRef.current === 'flow'
       globe.update({
         phi: phi + phiOffsetRef.current + dragOffset.current.phi,
         theta:
@@ -523,6 +535,10 @@ function Showcases() {
         markerElevation: s.markerElevation.get(),
         markers: getMarkers(),
         arcs: getArcs(),
+        arcTime: isFlow ? arcTime : 0,
+        arcDashLength: isFlow ? 2 : 0,
+        arcDashGap: isFlow ? 1 : 0,
+        arcDashSpeed: isFlow ? 1 : 0,
       })
       animationId = requestAnimationFrame(animate)
     }
@@ -796,6 +812,24 @@ function Showcases() {
                 }
               >
                 ✈️
+              </div>
+            ))}
+
+          {/* Flow Animation */}
+          {activeShowcase === 'flow' &&
+            flowArcs.map((a) => (
+              <div
+                key={a.id}
+                className='showcase-flow-label'
+                style={
+                  {
+                    positionAnchor: `--cobe-arc-${a.id}`,
+                    opacity: `var(--cobe-visible-arc-${a.id}, 0)`,
+                    filter: `blur(calc((1 - var(--cobe-visible-arc-${a.id}, 0)) * 8px))`,
+                  } as React.CSSProperties
+                }
+              >
+                <span className='showcase-flow-arrow'>→</span>
               </div>
             ))}
 
