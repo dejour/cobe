@@ -815,24 +815,6 @@ function Showcases() {
               </div>
             ))}
 
-          {/* Flow Animation */}
-          {activeShowcase === 'flow' &&
-            flowArcs.map((a) => (
-              <div
-                key={a.id}
-                className='showcase-flow-label'
-                style={
-                  {
-                    positionAnchor: `--cobe-arc-${a.id}`,
-                    opacity: `var(--cobe-visible-arc-${a.id}, 0)`,
-                    filter: `blur(calc((1 - var(--cobe-visible-arc-${a.id}, 0)) * 8px))`,
-                  } as React.CSSProperties
-                }
-              >
-                <span className='showcase-flow-arrow'>→</span>
-              </div>
-            ))}
-
           {/* Labels */}
           {activeShowcase === 'labels' &&
             labelMarkers.map((m) => (

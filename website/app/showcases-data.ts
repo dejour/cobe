@@ -794,10 +794,10 @@ export const showcaseConfigs: Record<string, ShowcaseConfig> = {
   },
   flow: {
     theta: 0.2,
-    dark: 1,
-    mapBrightness: 8,
+    dark: 0.1,
+    mapBrightness: 9,
     markerColor: [0.2, 0.9, 0.6],
-    baseColor: [0.1, 0.1, 0.15],
+    baseColor: [1, 1, 1],
     arcColor: [0.2, 0.9, 0.6],
     markerSize: 0.02,
     markerElevation: 0.01,
