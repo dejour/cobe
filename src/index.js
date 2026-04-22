@@ -75,6 +75,10 @@ export default (canvas, opts) => {
   let arcColor = opts.arcColor || [0.3, 0.6, 1]
   let arcWidth = opts.arcWidth ?? 1
   let arcHeight = opts.arcHeight ?? 0.2
+  let arcTime = opts.arcTime ?? 0
+  let arcDashLength = opts.arcDashLength ?? 0
+  let arcDashGap = opts.arcDashGap ?? 1
+  let arcDashSpeed = opts.arcDashSpeed ?? 1
   let diffuse = opts.diffuse || 1
   let dark = opts.dark || 0
   let opacity = opts.opacity ?? 1
@@ -155,6 +159,10 @@ export default (canvas, opts) => {
     ARC_offset,
     ARC_arcColor,
     ARC_markerElevation,
+    ARC_arcTime,
+    ARC_arcDashLength,
+    ARC_arcDashGap,
+    ARC_arcDashSpeed,
   ])
 
   // Arc attributes
@@ -392,6 +400,10 @@ export default (canvas, opts) => {
     if (state.arcColor != UNDEFINED) arcColor = state.arcColor
     if (state.arcWidth != UNDEFINED) arcWidth = state.arcWidth
     if (state.arcHeight != UNDEFINED) arcHeight = state.arcHeight
+    if (state.arcTime != UNDEFINED) arcTime = state.arcTime
+    if (state.arcDashLength != UNDEFINED) arcDashLength = state.arcDashLength
+    if (state.arcDashGap != UNDEFINED) arcDashGap = state.arcDashGap
+    if (state.arcDashSpeed != UNDEFINED) arcDashSpeed = state.arcDashSpeed
     if (state.diffuse != UNDEFINED) diffuse = state.diffuse
     if (state.dark != UNDEFINED) dark = state.dark
     if (state.opacity != UNDEFINED) opacity = state.opacity
@@ -504,6 +516,10 @@ export default (canvas, opts) => {
       )
       gl.uniform3fv(arcUniforms[ARC_arcColor], arcColor)
       gl.uniform1f(arcUniforms[ARC_markerElevation], markerElevation)
+      gl.uniform1f(arcUniforms[ARC_arcTime], arcTime)
+      gl.uniform1f(arcUniforms[ARC_arcDashLength], arcDashLength)
+      gl.uniform1f(arcUniforms[ARC_arcDashGap], arcDashGap)
+      gl.uniform1f(arcUniforms[ARC_arcDashSpeed], arcDashSpeed)
 
       // Draw arcs using TRIANGLE_STRIP
       if (webgl2) {

@@ -572,6 +572,42 @@ export const cdnArcs = [
   },
 ]
 
+export const flowArcs = [
+  {
+    id: 'flow-1',
+    from: [37.78, -122.44] as [number, number],
+    to: [35.68, 139.65] as [number, number],
+    label: 'SF → Tokyo',
+  },
+  {
+    id: 'flow-2',
+    from: [40.71, -74.01] as [number, number],
+    to: [51.51, -0.13] as [number, number],
+    label: 'NYC → London',
+  },
+  {
+    id: 'flow-3',
+    from: [51.51, -0.13] as [number, number],
+    to: [35.68, 139.65] as [number, number],
+    label: 'London → Tokyo',
+  },
+  {
+    id: 'flow-4',
+    from: [-33.87, 151.21] as [number, number],
+    to: [1.35, 103.82] as [number, number],
+    label: 'Sydney → Singapore',
+  },
+]
+
+export const flowMarkers = [
+  { id: 'flow-sf', location: [37.78, -122.44] as [number, number] },
+  { id: 'flow-nyc', location: [40.71, -74.01] as [number, number] },
+  { id: 'flow-london', location: [51.51, -0.13] as [number, number] },
+  { id: 'flow-tokyo', location: [35.68, 139.65] as [number, number] },
+  { id: 'flow-sydney', location: [-33.87, 151.21] as [number, number] },
+  { id: 'flow-singapore', location: [1.35, 103.82] as [number, number] },
+]
+
 // Showcase: Weather emojis
 export const weatherMarkers = [
   {
@@ -756,6 +792,16 @@ export const showcaseConfigs: Record<string, ShowcaseConfig> = {
     markerSize: 0.012,
     markerElevation: 0.02,
   },
+  flow: {
+    theta: 0.2,
+    dark: 0.1,
+    mapBrightness: 9,
+    markerColor: [0.2, 0.9, 0.6],
+    baseColor: [1, 1, 1],
+    arcColor: [0.2, 0.9, 0.6],
+    markerSize: 0.02,
+    markerElevation: 0.01,
+  },
 }
 
 export const showcases = [
@@ -767,6 +813,7 @@ export const showcases = [
   { name: 'Polaroids', key: 'polaroids' },
   { name: 'Live Badge', key: 'live' },
   { name: 'Flights', key: 'flights' },
+  { name: 'Flow Animation', key: 'flow' },
   { name: 'Interactive', key: 'interactive' },
   { name: 'Analytics', key: 'analytics' },
   { name: 'Pulse', key: 'pulse' },
@@ -795,6 +842,7 @@ export function getShowcaseMarkers(key: ShowcaseKey, size: number) {
     labels: labelMarkers,
     satellites: satelliteMarkers,
     weather: weatherMarkers,
+    flow: flowMarkers,
   }
   const arr = markerArrays[key]
   if (!arr) return []
@@ -815,6 +863,9 @@ export function getShowcaseArcs(key: ShowcaseKey) {
   }
   if (key === 'cdn') {
     return cdnArcs.map((a) => ({ ...a }))
+  }
+  if (key === 'flow') {
+    return flowArcs.map((a) => ({ ...a }))
   }
   return []
 }
